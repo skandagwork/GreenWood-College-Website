@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenwood College - Management Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text">
+                    <h2>Greenwood</h2>
+                    <span>College Portal</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#students" class="nav-item" id="nav-students">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#fees" class="nav-item" id="nav-fees">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Fees & Receipts</span>
+                </a>
+                <a href="#schema" class="nav-item" id="nav-schema">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Schema Explorer</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="info-tag">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Replica Database</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <span id="school-title">Greenwood Science & Commerce College</span>
+                </div>
+                <div class="header-meta">
+                    <div class="meta-tag">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Academic Year: <strong id="header-year">2025-26</strong></span>
+                    </div>
+                    <div class="meta-tag active-status">
+                        <span class="pulse-dot"></span>
+                        <span>DB Online</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Wrapper -->
+            <div class="view-container">
+
+                <!-- 1. Dashboard View -->
+                <section id="view-dashboard" class="view-section">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card stat-students">
+                            <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Students</h3>
+                                <p id="stat-students-count">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-collected">
+                            <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                            <div class="stat-info">
+                                <h3>Fees Collected</h3>
+                                <p id="stat-fees-collected">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-pending">
+                            <div class="stat-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                            <div class="stat-info">
+                                <h3>Fees Outstanding</h3>
+                                <p id="stat-fees-pending">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-attendance">
+                            <div class="stat-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+                            <div class="stat-info">
+                                <h3>Attendance Rate</h3>
+                                <p id="stat-attendance-rate">0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Layout Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Left Panel: Class Collections -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h2>Class Fee Collections</h2>
+                                <span class="card-subtitle">Tuition fees charged vs paid by class</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="collections-list" id="class-collections-list">
+                                    <div class="placeholder-loader">Loading details...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Trigger Audits & Actions -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h2>Live Database Audits</h2>
+                                <span class="card-subtitle"><i class="fa-solid fa-bolt"></i> Logs captured via SQL Triggers</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="audit-timeline" id="live-audit-timeline">
+                                    <div class="placeholder-loader">Loading audit history...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Students View -->
+                <section id="view-students" class="view-section hidden">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="student-search" placeholder="Search students by name or reg no...">
+                        </div>
+                        <button class="btn btn-primary" id="btn-open-admission">
+                            <i class="fa-solid fa-plus"></i> Admit Student
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Reg No</th>
+                                    <th>Student Name</th>
+                                    <th>Class Std</th>
+                                    <th>Roll No</th>
+                                    <th>Father's Name</th>
+                                    <th>Paid Amount</th>
+                                    <th>Outstanding</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. Fees & Receipts View -->
+                <section id="view-fees" class="view-section hidden">
+                    <div class="fees-layout-grid">
+                        <!-- Left Panel: Record Payment -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h2>Record Fee Payment</h2>
+                                <span class="card-subtitle">Submit a tuition fee payment transaction</span>
+                            </div>
+                            <div class="card-body">
+                                <form id="payment-form" class="action-form">
+                                    <div class="form-group">
+                                        <label for="payment-student">Select Student</label>
+                                        <select id="payment-student" required>
+                                            <option value="">Choose Student...</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="payment-amount">Amount (₹)</label>
+                                            <input type="number" id="payment-amount" min="1" step="100" placeholder="0.00" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="payment-concession">Concession (₹)</label>
+                                            <input type="number" id="payment-concession" min="0" step="100" value="0">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="payment-desc">Payment Remarks</label>
+                                        <input type="text" id="payment-desc" placeholder="e.g. Term 1 Tuition Fee">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fa-solid fa-money-bill-wave"></i> Submit Payment
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Printable Receipts -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h2>Fee Receipts Log</h2>
+                                <span class="card-subtitle">Printable receipts mapped via vFeeReceiptDetails SQL View</span>
+                            </div>
+                            <div class="card-body scrollable-body">
+                                <div class="receipts-list" id="receipts-log-list">
+                                    <!-- Loaded via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Schema Explorer View -->
+                <section id="view-schema" class="view-section hidden">
+                    <div class="schema-layout">
+                        <div class="schema-sidebar">
+                            <div class="schema-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="schema-table-search" placeholder="Search 95+ tables...">
+                            </div>
+                            <div class="schema-tables-list" id="schema-tables-list">
+                                <!-- Loaded via JS -->
+                            </div>
+                        </div>
+                        <div class="schema-content">
+                            <div id="schema-details-placeholder" class="schema-details-empty">
+                                <i class="fa-solid fa-sitemap"></i>
+                                <h3>Select a table to inspect</h3>
+                                <p>This Schema Explorer queries the SQL Server System Catalog to show exact metadata of all replica database objects in real-time.</p>
+                            </div>
+                            <div id="schema-details-card" class="grid-card hidden">
+                                <div class="card-header schema-card-header">
+                                    <div>
+                                        <h2 id="schema-detail-tablename">Table: Name</h2>
+                                        <span class="card-subtitle">Real-time table column mapping from localhost database</span>
+                                    </div>
+                                    <span class="schema-badge">dbo</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-container">
+                                        <table class="data-table" id="schema-columns-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Column Name</th>
+                                                    <th>Data Type</th>
+                                                    <th>Max Length</th>
+                                                    <th>Identity / Nullable</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Columns injected via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- 1. Admission Modal -->
+    <div class="modal-overlay hidden" id="admission-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Student Admission Registration</h2>
+                <button class="btn-close" id="btn-close-admission"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="admission-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adm-first-name">First Name</label>
+                            <input type="text" id="adm-first-name" placeholder="e.g. Aarav" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adm-last-name">Last Name</label>
+                            <input type="text" id="adm-last-name" placeholder="e.g. Sharma" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adm-dob">Date of Birth</label>
+                            <input type="date" id="adm-dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adm-gender">Gender</label>
+                            <select id="adm-gender" required>
+                                <option value="1">Male</option>
+                                <option value="2">Female</option>
+                                <option value="3">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adm-mobile">Mobile Number</label>
+                            <input type="tel" id="adm-mobile" pattern="[0-9]{10}" placeholder="10-digit mobile" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adm-email">Email Address</label>
+                            <input type="email" id="adm-email" placeholder="student@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adm-father-name">Father's Name</label>
+                            <input type="text" id="adm-father-name" placeholder="Rajesh Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adm-father-phone">Father's Phone</label>
+                            <input type="tel" id="adm-father-phone" pattern="[0-9]{10}" placeholder="10-digit mobile" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="adm-class">Admission Class Standard</label>
+                        <select id="adm-class" required>
+                            <option value="">Select class standard...</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-admission">Cancel</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Submit Admission</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Attendance Modal -->
+    <div class="modal-overlay hidden" id="attendance-modal">
+        <div class="modal-card modal-small">
+            <div class="modal-header">
+                <h2>Mark Daily Attendance</h2>
+                <button class="btn-close" id="btn-close-attendance"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="attendance-form">
+                    <input type="hidden" id="att-student-id">
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <p id="att-student-name" class="read-only-text">Name</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="att-status">Attendance Status</label>
+                        <select id="att-status" required>
+                            <option value="1">Present</option>
+                            <option value="0">Absent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="att-employee">Teacher Code</label>
+                        <input type="text" id="att-employee" value="EMP011" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-attendance">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Mark Attendance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="js/app.js"></script>
+</body>
+</html>
